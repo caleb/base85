@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-NOT_MULTIPLE_OF_4_RESULTS = ["@/", "@:9", "@:<R"].freeze
-BINARY_STR = (0..32).to_a.pack("C*").freeze
-BINARY_ENCODED = "!!*-'\"9eu7#RLhG$k3[W&.oNg'GVB\"(`=52*$$(B+9"
+STD_NOT_MULTIPLE_OF_4_RESULTS = ["@/", "@:9", "@:<R"].freeze
+STD_BINARY_STR = (0..32).to_a.pack("C*").freeze
+STD_BINARY_ENCODED = "!!*-'\"9eu7#RLhG$k3[W&.oNg'GVB\"(`=52*$$(B+9"
 
 module Base85
   RSpec.describe Standard do
@@ -21,12 +21,12 @@ module Base85
         data = +""
         3.times do |i|
           data << "a"
-          expect(Standard.encode(data)).to eq(NOT_MULTIPLE_OF_4_RESULTS[i])
+          expect(Standard.encode(data)).to eq(STD_NOT_MULTIPLE_OF_4_RESULTS[i])
         end
       end
 
       it "encodes a binary string" do
-        expect(Standard.encode(BINARY_STR)).to eq(BINARY_ENCODED)
+        expect(Standard.encode(STD_BINARY_STR)).to eq(STD_BINARY_ENCODED)
       end
     end
 
@@ -44,14 +44,22 @@ module Base85
 
       it "decodes a string which length is not multiple of 4" do
         expected_result = +"a"
-        NOT_MULTIPLE_OF_4_RESULTS.each do |data|
+        STD_NOT_MULTIPLE_OF_4_RESULTS.each do |data|
           expect(Standard.decode(data)).to eq(expected_result)
           expected_result << "a"
         end
       end
 
       it "decodes an encoded binary string" do
-        expect(Standard.decode(BINARY_ENCODED)).to eq(BINARY_STR)
+        expect(Standard.decode(STD_BINARY_ENCODED)).to eq(STD_BINARY_STR)
+      end
+
+      it "raises on unknown character" do
+        expect { Standard.decode("a~") }.to raise_error(DecodeError)
+      end
+
+      it "raises on invalid tuple" do
+        expect { Standard.decode("s8W-#") }.to raise_error(DecodeError, /tuple/)
       end
     end
   end

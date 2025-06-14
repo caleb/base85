@@ -1,7 +1,9 @@
 # frozen_string_literal: true
 
 require_relative "base85/version"
+require_relative "base85/module_methods"
 require_relative "base85/standard"
+require_relative "base85/z85"
 
 # Provide methods to encode/decode Base85 formatted data
 # @author sd77
@@ -31,6 +33,8 @@ module Base85
     case alphabet
     when :standard
       Standard.encode(data)
+    when :z85
+      Z85.encode(data)
     else
       raise UnknownAlphabetError.new(alphabet)
     end
@@ -40,6 +44,8 @@ module Base85
     case alphabet
     when :standard
       Standard.decode(data)
+    when :z85
+      Z85.decode(data)
     else
       raise UnknownAlphabetError.new(alphabet)
     end
