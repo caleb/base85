@@ -1,8 +1,47 @@
 # frozen_string_literal: true
 
 require_relative "base85/version"
+require_relative "base85/standard"
 
+# Provide methods to encode/decode Base85 formatted data
+# @author sd77
 module Base85
+  # Base error for Base85
   class Error < StandardError; end
-  # Your code goes here...
+
+  # Error while decoding
+  class DecodeError < Error; end
+
+  # Unknown alphabet exception
+  class UnknownAlphabetError < Error
+    def initialize(name)
+      super
+      @name = name
+    end
+
+    def message
+      "Uknown alphabet '#{@name}'"
+    end
+  end
+
+  # Supported Base85 alphabets
+  SUPPORTED_ALPHABETS = %i[standard z85 rfc1924].freeze
+
+  def self.encode(data, alphabet: :standard)
+    case alphabet
+    when :standard
+      Standard.encode(data)
+    else
+      raise UnknownAlphabetError.new(alphabet)
+    end
+  end
+
+  def self.decode(data, alphabet: :standard)
+    case alphabet
+    when :standard
+      Standard.decode(data)
+    else
+      raise UnknownAlphabetError.new(alphabet)
+    end
+  end
 end
