@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
 module Base85
-  # Standard base85 encoding. This encoding uses '!' to 'u' ASCII characters to encode data.
+  # Standard base85 encoding. This encoding uses +!+ to +u+ ASCII characters to encode data.
   # @author sd77
   module Standard
     extend ModuleMethods
 
-    # ASCII value for character '!'
+    # ASCII value for character +!+
     BASE_ASCII_VALUE = "!".ord
 
     # Encode a value (0..84 integer) to a standard base85 character
@@ -17,7 +17,7 @@ module Base85
     end
 
     # Decode a character from standard base85 and give its index in alphabet
-    # @param [String] char a acharacter from base85 alphabet
+    # @param [String] char a character from base85 alphabet
     # @return [Integer] index of this character in alphabet
     # @raise DecodeError +char+ is not known in alphabet
     def self.decode_char(char)

@@ -2,7 +2,7 @@
 
 # Base85
 
-Base85 is a pure Ruby gem to encode/decode data using Base85 encoding.
+Base85 is a pure Ruby gem to encode/decode data using Base85 encodings.
 
 It handles mulitple alphabets:
 

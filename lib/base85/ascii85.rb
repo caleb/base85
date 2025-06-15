@@ -1,18 +1,18 @@
 # frozen_string_literal: true
 
 module Base85
-  # Ascii85 base85 encoding. This encoding uses '!' to 'u' ASCII characters to encode data. 'z' is used to represent
+  # Ascii85 base85 encoding. This encoding uses +!+ to +u+ ASCII characters to encode data. +z+ is used to represent
   # 32-bit 0 value. The encoded string is surrounded by +<~+ and +~>+ markers.
   # @author sd77
   module Ascii85
     extend ModuleMethods
 
-    # ASCII value for character '!'
+    # ASCII value for character +!+
     BASE_ASCII_VALUE = "!".ord
-    # Ascii85 defines "z" as a special character
+    # Ascii85 defines +z+ as a special character
     SPECIAL_Z = true
 
-    # Encode a value (0..84 integer) to a standard base85 character
+    # Encode a value (0..84 integer) to a Ascii85 character
     # @param [Integer] value
     # @return [String]
     def self.encode_value(value)
@@ -26,8 +26,8 @@ module Base85
       "<~#{super}~>"
     end
 
-    # Decode a character from standard base85 and give its index in alphabet
-    # @param [String] char a acharacter from base85 alphabet
+    # Decode a character from Ascii85 and give its index in alphabet
+    # @param [String] char a acharacter from Ascii85 alphabet
     # @return [Integer] index of this character in alphabet
     # @raise DecodeError +char+ is not known in alphabet
     def self.decode_char(char)
@@ -40,7 +40,7 @@ module Base85
     end
 
     # Decode data using Ascii85 encoding
-    # @param [String] data Encoded string, may be prefixed by +<~+ and suffixed bu +~>+
+    # @param [String] data Encoded string, may be prefixed by +<~+ and suffixed by +~>+
     # @return [String] Decoded data
     # @raise [DecodeError] unknown character or invalid tuple
     def self.decode(data)

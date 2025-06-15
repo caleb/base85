@@ -16,6 +16,9 @@ Metrics/MethodLength:
 RSpec/DescribedClass:
   Enabled: false
 
+RSpec/MultipleExpectations:
+  Max: 2
+
 Style/RaiseArgs:
   Enabled: false
 

@@ -2,7 +2,7 @@
 
 module Base85
   # RFC 1924 base85 encoding
-  # # @author sd77
+  # @author sd77
   module Rfc1924
     extend ModuleMethods
 

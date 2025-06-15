@@ -18,11 +18,13 @@ module Base85
 
   # Unknown alphabet exception
   class UnknownAlphabetError < Error
+    # @param [Symbol] name alphabet name
     def initialize(name)
       super
       @name = name
     end
 
+    # @return [String]
     def message
       "Uknown alphabet '#{@name}'"
     end
@@ -31,6 +33,10 @@ module Base85
   # Supported Base85 alphabets
   SUPPORTED_ALPHABETS = %i[standard ascii85 z85 rfc1924].freeze
 
+  # Encode +data+ using given +alphabet+
+  # @param [String] data data to encode
+  # @param [:standard,:ascii85,:z85,:rfc1924] alphabet alphabet to use to encode
+  # @return [String] encoded string
   def self.encode(data, alphabet: :standard)
     case alphabet
     when :standard
@@ -46,6 +52,10 @@ module Base85
     end
   end
 
+  # Decode +data+ using given +alphabet+
+  # @param [String] data data to decode
+  # @param [:standard,:ascii85,:z85,:rfc1924] alphabet alphabet to use to decode
+  # @return [String] decoded string
   def self.decode(data, alphabet: :standard)
     case alphabet
     when :standard

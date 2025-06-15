@@ -10,3 +10,13 @@ require "rubocop/rake_task"
 RuboCop::RakeTask.new
 
 task default: %i[spec rubocop]
+
+begin
+  require "yard"
+
+  YARD::Rake::YardocTask.new do |t|
+    t.files = ["lib/**/*.rb", "-", "README.md", "LICENSE.txt"]
+    t.options = %w[--no-private]
+  end
+rescue LoadError # rubocop:disable Lint/SuppressedException
+end

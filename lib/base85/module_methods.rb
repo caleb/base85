@@ -22,9 +22,9 @@ module Base85
       encoded[..byte_count]
     end
 
-    # Encode data using standard base85 encoding
-    # @param [String] data
-    # @return [String]
+    # Encode data in base85
+    # @param [String] data data to encode
+    # @return [String] base85 encoded string
     def encode(data)
       result = +""
       data.unpack("N*").each do |word|
@@ -38,9 +38,9 @@ module Base85
       result << encode_word(last_chars.unpack1("N"), byte_count: last_count)
     end
 
-    # Decode data using standard base85 encoding
-    # @param [String] data
-    # @return [String]
+    # Decode data from base85
+    # @param [String] data base85 encoded data
+    # @return [String] decoded data
     # @raise [DecodeError] unknown character or invalid tuple
     def decode(data)
       result = +""
