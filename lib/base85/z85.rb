@@ -23,13 +23,10 @@ module Base85
       case char
       when "0".."9"
         char.ord - 48
-        ALPHABET.index(char)
       when "a".."z"
         char.ord - 87 # - 97 + 10
-        ALPHABET.index(char)
       when "A".."Z"
-        char.ord - 39 # - 65 + 26
-        ALPHABET.index(char)
+        char.ord - 29 # - 65 + 26
       when "!", "#".."&", "(".."+", "-".."/", ":", "<".."@", "[", "]", "^", "{".."}"
         ALPHABET.index(char)
       else

@@ -5,7 +5,8 @@ Base85 is a pure Ruby gem to encode/decode data using Base85 encoding.
 It handles mulitple alphabets:
 
 * standard (original) one,
-* Z85 from [ZeroMQ](https://github.com/zeromq/libzmq).
+* Z85 from [ZeroMQ](https://github.com/zeromq/libzmq),
+* [RFC1924](https://www.rfc-editor.org/rfc/rfc1924).
 
 ## Installation
 
@@ -30,6 +31,9 @@ Base85.encode("test1", alphabet: :standard)  #=> "FCfN80`"
 
 # Use Z85 alphabet
 Base85.encode("test1", alphabet: :z85)  #=> "By/Jnf-"
+
+# Use RFC1924 alphabet
+Base85.encode("test1", alphabet: :rfc1924)  #=> "bY*jNF#"
 ```
 
 To decode a string:
@@ -43,6 +47,9 @@ Base85.decode("ASu!rA7]9", alphabet: :standard)  #=> "encoded"
 
 # Use Z85 alphabet
 Base85.decode("wO#0@wmYo", alphabet: :z85)  #=> "encoded"
+
+# Use RFC1924 alphabet
+Base85.decode("Wo~0{WMyO", alphabet: :rfc1924)  #=> "encoded"
 ```
 
 ## Development
