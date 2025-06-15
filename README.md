@@ -1,3 +1,5 @@
+[![Gem Version](https://badge.fury.io/rb/base85.svg)](https://badge.fury.io/rb/base85)
+
 # Base85
 
 Base85 is a pure Ruby gem to encode/decode data using Base85 encoding.
