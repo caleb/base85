@@ -12,6 +12,8 @@ module Base85
     # @param [Integer] word
     # @param [Integer] byte_count byte count of word. Must be in range 1..4
     def encode_word(word, byte_count: 4)
+      return "z" if const_defined?(:SPECIAL_Z) && word.zero? && (byte_count == 4)
+
       encoded = "~" * 5
       5.times do |i|
         word, r = word.divmod(85)
@@ -45,8 +47,14 @@ module Base85
       word = 0
       count = 0
       data.each_char do |c|
+        if c == "z" && const_defined?(:SPECIAL_Z)
+          raise DecodeError, "'z' cannot be in the middle of a tuple" if count.positive?
+
+          result << "\0\0\0\0"
+          next
+        end
+
         idx = decode_char(c)
-        p c if idx.nil?
 
         word += idx * LUT[count]
         count += 1

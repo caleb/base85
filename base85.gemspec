@@ -9,7 +9,10 @@ Gem::Specification.new do |spec|
   spec.email = ["sd@ld77.eu"]
 
   spec.summary = "Base85 encoding and decoding gem"
-  spec.description = "Encode and decode base85 data. Multiple alphabets are supported (standard, Z85 or rfc1924)"
+  spec.description = <<~ENDOFDESCRIPTION
+    Encode and decode base85 data. Multiple alphabets are supported (standard,
+    Ascii85, Z85 or RFC 1924).
+  ENDOFDESCRIPTION
   spec.homepage = "https://codeberg.org/sd77/base85"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.1.0"

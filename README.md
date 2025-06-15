@@ -7,6 +7,7 @@ Base85 is a pure Ruby gem to encode/decode data using Base85 encoding.
 It handles mulitple alphabets:
 
 * standard (original) one,
+* Ascii85 (Adobe version, very similar to standard one but with start and end markers, and a special 'z' character for 4 null bytes),
 * Z85 from [ZeroMQ](https://github.com/zeromq/libzmq),
 * [RFC1924](https://www.rfc-editor.org/rfc/rfc1924).
 
@@ -31,6 +32,9 @@ require "base85"
 Base85.encode("test1")  #=> "FCfN80`"
 Base85.encode("test1", alphabet: :standard)  #=> "FCfN80`"
 
+# Use Ascii85 alphabet
+Base85.encode("test1", alphabet: :ascii85)  #=> "<~FCfN80`~>"
+
 # Use Z85 alphabet
 Base85.encode("test1", alphabet: :z85)  #=> "By/Jnf-"
 
@@ -47,18 +51,19 @@ require "base85"
 Base85.decode("ASu!rA7]9")  #=> "encoded"
 Base85.decode("ASu!rA7]9", alphabet: :standard)  #=> "encoded"
 
+# Use Ascii85 alphabet
+Base85.decode("<~ASu!rA7]9~>", alphabet: :ascii85)  #=> "encoded"
+# Special z character
+Base85.decode("<~z~>", alphabet: :ascii85)  #=> "\u0000\u0000\u0000\u0000"
+# Also accept string without markers
+Base85.decode("ASu!rA7]9", alphabet: :ascii85)  #=> "encoded"
+
 # Use Z85 alphabet
 Base85.decode("wO#0@wmYo", alphabet: :z85)  #=> "encoded"
 
 # Use RFC1924 alphabet
 Base85.decode("Wo~0{WMyO", alphabet: :rfc1924)  #=> "encoded"
 ```
-
-## Development
-
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `bundle exec rake spec` to run the tests. You can also run `bundle exec bin/console` for an interactive prompt that will allow you to experiment.
-
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
 
 ## Contributing
 
