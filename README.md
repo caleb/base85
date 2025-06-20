@@ -23,6 +23,33 @@ If bundler is not being used to manage dependencies, install the gem by executin
 
 ## Usage
 
+### CLI
+
+`base85` command line tool may be used to decode/encode base85 dialects on command line.
+
+```bash
+# Encode data from STDIN to STDOUT
+echo "text to encode" | base85
+# Encode using given alphabet (standard (default one), z85, ascii85 or rfc1924)
+echo "text to encode" | base85 -a z85
+# Output data is wrapped to 72 columns by default (as do base64)
+# To change this value, use -w option (0 to deactivate wrapping)
+echo "text to encode" | base85 -a rfc1924 -w 0
+
+# Encode file to STDOUT
+base85 -a ascii85 -w 40 myfile
+
+# Decode data from STDIN to STDOUT
+echo "aaaaa" | base85 -d
+# Encode using given alphabet (standard (default one), z85, ascii85 or rfc1924)
+echo "aaaaa" | base85 -d -a z85
+
+# Decode file to STDOUT
+base85 -d -a rfc1924 myfile
+```
+
+### Ruby library
+
 To encode a string:
 
 ```ruby

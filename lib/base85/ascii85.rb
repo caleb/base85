@@ -12,6 +12,11 @@ module Base85
     # Ascii85 defines +z+ as a special character
     SPECIAL_Z = true
 
+    # ASCII85 start marker
+    START_MARKER = "<~"
+    # ASCII85 end marker
+    END_MARKER = "~>"
+
     # Encode a value (0..84 integer) to a Ascii85 character
     # @param [Integer] value
     # @return [String]
@@ -23,7 +28,7 @@ module Base85
     # @param [String] data
     # @return [String] encoded data, surrounded by +<~+ and +~>+ markers
     def self.encode(data)
-      "<~#{super}~>"
+      "#{START_MARKER}#{super}#{END_MARKER}"
     end
 
     # Decode a character from Ascii85 and give its index in alphabet
@@ -44,8 +49,8 @@ module Base85
     # @return [String] Decoded data
     # @raise [DecodeError] unknown character or invalid tuple
     def self.decode(data)
-      start = data.start_with?("<~") ? 2 : 0
-      stop = data.end_with?("~>") ? -3 : -1
+      start = data.start_with?(START_MARKER) ? 2 : 0
+      stop = data.end_with?(END_MARKER) ? -3 : -1
       super(data[start..stop])
     end
   end
