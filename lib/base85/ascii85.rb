@@ -9,8 +9,6 @@ module Base85
 
     # ASCII value for character +!+
     BASE_ASCII_VALUE = "!".ord
-    # Ascii85 defines +z+ as a special character
-    SPECIAL_Z = true
 
     # ASCII85 start marker
     START_MARKER = "<~"
@@ -22,6 +20,15 @@ module Base85
     # @return [String]
     def self.encode_value(value)
       (BASE_ASCII_VALUE + value).chr
+    end
+
+    # @private
+    # Encode a single word. Handle special 'z' character
+    # @see ModuleMethods#encode_word
+    def self.encode_word(word, byte_count: 4)
+      return "z" if word.zero? && (byte_count == 4)
+
+      super
     end
 
     # Encode data using Ascii85 encoding
@@ -52,6 +59,20 @@ module Base85
       start = data.start_with?(START_MARKER) ? 2 : 0
       stop = data.end_with?(END_MARKER) ? -3 : -1
       super(data[start..stop])
+    end
+
+    # Handle special character 'z' when decoding, replacing it with 4 null bytes.
+    # @param [String] character current character
+    # @param [Integer] index character index in 4-tuple
+    # @param [String] result result string to update, if needed
+    # @return [Boolean] +true+ when +character+ is +z+, +false+ otherwidre
+    # @raise [DecodeError] +z+ is in the middle of a 4-tuple
+    def self.special_character?(character, index, result)
+      return false unless character == "z"
+      raise DecodeError, "'z' cannot be in the middle of a tuple" if index.positive?
+
+      result << "\0\0\0\0"
+      true
     end
   end
 end

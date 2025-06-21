@@ -12,8 +12,6 @@ module Base85
     # @param [Integer] word
     # @param [Integer] byte_count byte count of word. Must be in range 1..4
     def encode_word(word, byte_count: 4)
-      return "z" if const_defined?(:SPECIAL_Z) && word.zero? && (byte_count == 4)
-
       encoded = "~" * 5
       5.times do |i|
         word, r = word.divmod(85)
@@ -47,37 +45,53 @@ module Base85
       word = 0
       count = 0
       data.each_char do |c|
-        if c == "z" && const_defined?(:SPECIAL_Z)
-          raise DecodeError, "'z' cannot be in the middle of a tuple" if count.positive?
-
-          result << "\0\0\0\0"
-          next
-        end
+        next if special_character?(c, count, result)
 
         idx = decode_char(c)
 
         word += idx * LUT[count]
         count += 1
+        next unless count == 5
 
-        if (count == 5) && (word > 0xffffffff)
-          raise DecodeError, "invalid tuple"
-        elsif count == 5
-          wordbuf = " " * 4
-          3.downto(0) do |i|
-            wordbuf.setbyte(i, word & 0xff)
-            word >>= 8
-          end
-          result << wordbuf
-          count = 0
-          word = 0
-        end
+        result << decode_word(word)
+        count = 0
+        word = 0
       end
-
       return result if count.zero?
 
+      result << decode_incomplete_tuple(word, count)
+    end
+
+    # Handle special character when decoding, if needed by alphabet
+    # Default method: do nothing
+    # @param [String] character current character
+    # @param [Integer] index character index in 4-tuple
+    # @param [String] result result string to update, if needed
+    # @return [Boolean] +true+ to make {#decode} process next character
+    def special_character?(character, index, result) # rubocop:disable Lint/UnusedMethodArgument
+      false
+    end
+
+    # @private
+    # Decode a 5-byte word
+    # @param [Integer] word
+    # @return [String] decoded string from word
+    # @raise [DecodeError] word is out of bound (invalid tuple)
+    def decode_word(word)
+      raise DecodeError, "invalid tuple" if word > 0xffffffff
+
+      wordbuf = " " * 4
+      3.downto(0) do |i|
+        wordbuf.setbyte(i, word & 0xff)
+        word >>= 8
+      end
+      wordbuf
+    end
+
+    def decode_incomplete_tuple(word, count)
       count -= 1
       word += LUT[count]
-      result << ((word >> 24) & 0xff).chr if count >= 1
+      result = ((word >> 24) & 0xff).chr if count >= 1
       result << ((word >> 16) & 0xff).chr if count >= 2
       result << ((word >> 8) & 0xff).chr if count == 3
       result
